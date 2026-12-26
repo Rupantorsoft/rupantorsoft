@@ -46,6 +46,13 @@ const bn: Dictionary = {
     backToBazaros: "BazarOS-এ ফিরে যান",
   },
   footer: {
+    tagline: "আপনার ব্যবসা, স্টার্টআপ বা প্রজেক্টে আনুন প্রযুক্তির শক্তি।",
+    company: "কোম্পানি",
+    services: "সেবাসমূহ",
+    process: "কাজের ধাপ",
+    whyUs: "কেন আমরা",
+    contact: "যোগাযোগ",
+    more: "আরও",
     social: "সোশ্যাল মিডিয়া",
     privacy: "প্রাইভেসি পলিসি",
     dataDeletion: "ডেটা মুছে ফেলা",

@@ -43,6 +43,13 @@ const en = {
     backToBazaros: "Back to BazarOS",
   },
   footer: {
+    tagline: "Bring the power of technology to your business, startup or project.",
+    company: "Company",
+    services: "Services",
+    process: "How we work",
+    whyUs: "Why us",
+    contact: "Contact",
+    more: "More",
     social: "Social media",
     privacy: "Privacy policy",
     dataDeletion: "Data deletion",

@@ -11,7 +11,8 @@
   --color-brand-400: #22cdf0;
   --color-brand-500: #13b4d6;
   --font-sans: var(--font-hind), "Hind Siliguri", system-ui, sans-serif;
-  --font-display: var(--font-grotesk), var(--font-hind), "Space Grotesk", sans-serif;
+  --font-display: var(--font-grotesk), var(--font-anek), var(--font-hind), "Space Grotesk", sans-serif;
+  --font-title: var(--font-anek), var(--font-hind), "Anek Bangla", system-ui, sans-serif;
 }
 
 @layer base {
@@ -25,7 +26,8 @@
     @apply outline-2 outline-offset-2 outline-brand-400;
   }
   :where(h1, h2, h3) {
-    @apply text-white;
+    @apply font-title text-white;
+    text-wrap: balance;
   }
 }
 
@@ -81,13 +83,13 @@
 @layer utilities {
   .bg-grid {
     background-image:
-      linear-gradient(rgb(34 205 240 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(34 205 240 / 0.07) 1px, transparent 1px);
+      linear-gradient(rgb(34 205 240 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(34 205 240 / 0.045) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
   }
   .bg-glow {
-    background: radial-gradient(circle, rgb(34 205 240 / 0.35), transparent 65%);
+    background: radial-gradient(circle, rgb(34 205 240 / 0.16), transparent 65%);
     filter: blur(40px);
   }
 }

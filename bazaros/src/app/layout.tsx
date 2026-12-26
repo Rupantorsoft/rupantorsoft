@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Space_Grotesk } from "next/font/google";
+import { Anek_Bangla, Hind_Siliguri, Space_Grotesk } from "next/font/google";
 import { I18nProvider } from "@/i18n/client";
 import { getI18n } from "@/i18n/server";
 import { withBasePath } from "@/lib/config";
 import "./globals.css";
 
-// Same fonts as rupantorsoft.com: Hind Siliguri (Bangla + Latin body) and Space Grotesk (display).
+// Same fonts as rupantorsoft.com: Hind Siliguri (Bangla + Latin body), Anek Bangla (headings) and Space Grotesk (display).
 const hind = Hind_Siliguri({ subsets: ["bengali", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-hind", display: "swap" });
+const anek = Anek_Bangla({ subsets: ["bengali", "latin"], weight: ["600", "700"], variable: "--font-anek", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-grotesk", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,7 +39,7 @@ export const viewport: Viewport = { themeColor: "#060b18", width: "device-width"
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { lang, t } = await getI18n();
   return (
-    <html lang={lang} className={`${hind.variable} ${grotesk.variable}`}>
+    <html lang={lang} className={`${hind.variable} ${grotesk.variable} ${anek.variable}`}>
       <body className="min-h-dvh">
         <I18nProvider lang={lang} t={t}>
           {children}

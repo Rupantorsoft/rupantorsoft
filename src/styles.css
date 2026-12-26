@@ -21,7 +21,8 @@
 
   /* Zero-specificity default so headings are white unless a utility says otherwise. */
   :where(h1, h2, h3) {
-    @apply text-white;
+    @apply font-title text-white;
+    text-wrap: balance;
   }
 }
 
@@ -32,19 +33,15 @@
   }
 
   .section {
-    @apply relative border-t border-white/5 py-24;
-  }
-
-  .section-header {
-    @apply mx-auto mb-14 max-w-2xl text-center;
-  }
-
-  .eyebrow {
-    @apply mb-3 font-display text-sm font-bold uppercase tracking-[0.2em] text-brand-400;
+    @apply relative scroll-mt-16 border-t border-white/5 py-16 md:py-24;
   }
 
   .section-title {
-    @apply text-3xl font-bold text-white md:text-4xl;
+    @apply font-title text-3xl font-bold leading-tight text-white md:text-[2.625rem];
+  }
+
+  .section-lead {
+    @apply mt-3 max-w-xl text-lg leading-relaxed text-slate-400;
   }
 
   /* Icons (inline SVG sprite) */
@@ -63,11 +60,11 @@
 
   /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply btn bg-brand-400 text-ink-950 hover:-translate-y-px hover:bg-brand-300 hover:shadow-[0_10px_30px_-8px_rgba(34,205,240,0.6)];
+    @apply btn bg-brand-400 text-ink-950 hover:-translate-y-px hover:bg-brand-300;
   }
 
   .btn-ghost {
@@ -78,13 +75,63 @@
     @apply transition-colors hover:text-brand-300;
   }
 
-  /* Cards */
-  .card {
-    @apply rounded-2xl border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-400/45 hover:shadow-[0_20px_40px_-20px_rgba(34,205,240,0.35)];
+  /* Header, mobile menu and footer links (the same markup on every public page) */
+  .nav-item {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-slate-300 transition-colors hover:bg-white/5 hover:text-white;
+  }
+
+  .nav-item.is-current {
+    @apply text-brand-300;
+  }
+
+  .menu-link {
+    @apply flex gap-3 rounded-xl p-3 transition-colors hover:bg-white/5 aria-[current=page]:bg-brand-400/10;
+  }
+
+  .menu-all {
+    @apply block rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-300 transition-colors hover:bg-white/5;
+  }
+
+  .menu-heading {
+    @apply px-3 pb-1 text-sm font-semibold text-slate-400;
+  }
+
+  .mobile-menu:not([hidden]) {
+    @apply flex h-[calc(100dvh-72px)] flex-col border-t border-white/10 bg-ink-950;
+  }
+
+  .footer-heading {
+    @apply font-sans text-sm font-semibold text-white;
+  }
+
+  .footer-link {
+    @apply inline-flex min-h-9 items-center text-slate-400 transition-colors hover:text-brand-300;
+  }
+
+  /* Homepage product cards: the whole card is the link (the title's ::after covers it) */
+  .product-card {
+    @apply relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-colors duration-200 focus-within:border-brand-400/60 hover:border-brand-400/60;
+  }
+
+  .product-card h3 a::after {
+    content: '';
+    @apply absolute inset-0 z-10 rounded-3xl;
+  }
+
+  .product-card .go {
+    @apply inline-flex items-center gap-1.5 font-semibold text-brand-300;
+  }
+
+  .product-card .go .icon {
+    @apply transition-transform duration-200;
+  }
+
+  .product-card:hover .go .icon {
+    @apply translate-x-1;
   }
 
   .card-title {
-    @apply mb-2 text-xl font-semibold text-white;
+    @apply mb-1.5 font-title text-xl font-semibold text-white;
   }
 
   .card-text {
@@ -100,8 +147,16 @@
     @apply w-full rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-white transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-brand-400/5 focus:outline-none;
   }
 
+  .form-field[aria-invalid='true'] {
+    @apply border-rose-400/70;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm text-rose-300;
+  }
+
   .social-link {
-    @apply rounded-full border border-white/10 p-2.5 text-slate-400 transition hover:border-brand-400/60 hover:text-brand-300;
+    @apply inline-flex rounded-full border border-white/10 p-2.5 text-slate-400 transition hover:border-brand-400/60 hover:text-brand-300;
   }
 
   /* ===== Shared navbar: "আমাদের সফটওয়্যার" dropdown ===== */
@@ -544,28 +599,78 @@ details[data-faq][open] .faq-icon {
 
 @layer utilities {
   .text-gradient {
-    @apply bg-gradient-to-r from-brand-300 via-brand-400 to-violet-400 bg-clip-text text-transparent;
+    @apply text-brand-400;
   }
 
   .bg-grid {
     background-image:
-      linear-gradient(rgba(34, 205, 240, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34, 205, 240, 0.07) 1px, transparent 1px);
+      linear-gradient(rgba(34, 205, 240, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 205, 240, 0.045) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
   }
 
   .bg-glow {
-    background: radial-gradient(circle, rgba(34, 205, 240, 0.35), transparent 65%);
+    background: radial-gradient(circle, rgba(34, 205, 240, 0.16), transparent 65%);
     filter: blur(40px);
   }
+}
+
+/*
+ * Homepage hero: the same shop counter twice, as a pencil sketch and as the finished BazarOS screen.
+ * --split (0-100%) is where one turns into the other; main.js moves it from the range input on top.
+ */
+.morph {
+  --split: 42%;
+  position: relative;
+}
+
+.morph-real {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.morph-sketch {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  filter: url(#pencil);
+}
+
+.morph-sketch * {
+  border-color: rgba(226, 232, 240, 0.65);
+}
+
+.morph-line {
+  position: absolute;
+  inset: -0.75rem auto -0.75rem var(--split);
+  width: 2px;
+  margin-left: -1px;
+  background: theme('colors.brand.400');
+  pointer-events: none;
+}
+
+.morph-range {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.morph-range:focus-visible ~ .morph-line .morph-knob {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 /* Scroll reveal: only hide content when JS is running, so the page works without it. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
 }
 
 .js .reveal.is-visible {

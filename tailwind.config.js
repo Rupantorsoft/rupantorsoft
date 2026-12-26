@@ -20,9 +20,11 @@ module.exports = {
       fontFamily: {
         // Agency homepage (dark theme)
         sans: ['"Hind Siliguri"', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', '"Hind Siliguri"', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Anek Bangla"', '"Hind Siliguri"', 'sans-serif'],
+        // Headings (h1-h3), in both languages.
+        title: ['"Anek Bangla"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
         // Aliases kept for the software pages; same fonts as the homepage.
-        head: ['"Space Grotesk"', '"Hind Siliguri"', 'sans-serif'],
+        head: ['"Space Grotesk"', '"Anek Bangla"', '"Hind Siliguri"', 'sans-serif'],
         bn: ['"Hind Siliguri"', 'system-ui', 'sans-serif'],
       },
       colors: {

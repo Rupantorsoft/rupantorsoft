@@ -24,7 +24,7 @@ games/tong-er-adda/privacy/index.html /games/tong-er-adda/privacy — the game's
 privacy/index.html                  /privacy — bilingual privacy policy (Meta App Review)
 data-deletion/index.html            /data-deletion — bilingual data deletion instructions
 assets/css/styles.css   Built stylesheet — generated, do not edit by hand
-assets/js/main.js       Header, navbar dropdown, mobile menu, scroll reveal, contact form
+assets/js/main.js       Header, navbar dropdown, mobile menu, scroll reveal, homepage sketch-to-product slider, contact form
 assets/js/postpilot-demo.js   Interactive Studio demo on /saas/postpilot
 assets/js/signup.js     Supabase signup (ES module, loads supabase-js from esm.sh)
 assets/js/login.js      Post Pilot's own login, used only when its shared login is switched off (postpilot-login.js)
