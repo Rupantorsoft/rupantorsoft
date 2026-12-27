@@ -47,6 +47,7 @@ const newTools = () => ({
   ] as Record<string, unknown>[],
   patches: [] as object[],
   wallet: 0,
+  reachflowStarted: false,
   account: { id: CASHIER, email: "cashier@example.com", name: "Cashier", last_sign_in_at: null, tokens: 1200, token_limit: null as number | null, pages: 2, broken: 1, suspended: false, is_admin: false },
 });
 let tools = newTools();
@@ -149,6 +150,7 @@ createServer(async (request, response) => {
     case "/rest/v1/rpc/bazaros_accept_invites":
       return send(200, 0);
     case "/rest/v1/rpc/console_overview":
+      if (email === "newcomer@example.com") return send(200, { org: null, apps: tools.reachflowStarted ? ["reachflow"] : [], apps_off: [], people: [] });
       if (!boss) return send(404, { code: "PGRST202", message: "Could not find the function" });
       return send(200, {
         org: { name: "Test Traders", role: "owner" },
@@ -158,6 +160,9 @@ createServer(async (request, response) => {
       });
     case "/rest/v1/rpc/app_closed":
       return send(200, email === "closed@example.com" && body.p_app === "reachflow");
+    case "/rest/v1/rpc/reachflow_start":
+      if (email === "newcomer@example.com") tools.reachflowStarted = true;
+      return send(200, null);
     case "/rest/v1/rpc/reachflow_is_admin":
       return send(200, Boolean(staff[email ?? ""]?.reachflow));
     case "/rest/v1/reachflow_services":

@@ -27,6 +27,7 @@ const PP_ADMIN = '20261227000000_postpilot_admin_tools.sql';
 const CLOSED = '20261228000000_app_closed.sql';
 const BZ_OFF = '20261229000000_bazaros_app_off.sql';
 const PP_OFF = '20261230000000_postpilot_app_off.sql';
+const RF_STARTED = '20270101000000_reachflow_started.sql';
 
 const PEOPLE = ['boss', 'owner', 'coowner', 'cashier', 'gone', 'poster', 'approver', 'wallet', 'idle', 'bzadmin', 'rfadmin', 'ppadmin', 'editor', 'reader'];
 const id = Object.fromEntries(PEOPLE.map((p, i) => [p, `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`]));
@@ -283,6 +284,49 @@ test('console: each person sees their own organization and apps, only owners see
   await assert.rejects(db.query('select public.console_overview()'), /permission denied/);
   await db.exec('reset role; set role authenticated');
   await assert.rejects(db.query('select * from iam.sync_runs'), /permission denied/);
+});
+
+test('ReachFlow is listed as started once it is opened, before any top-up or order', async () => {
+  const db = await products();
+  await migrate(db);
+  for (const f of [CONSOLE, CONSOLE_FIX, CLOSED]) await db.exec(read('supabase/migrations', f));
+  await noBareWrites(db);
+
+  const as = async (who, sql) => {
+    await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${id[who] ?? ''}', false);`);
+    try {
+      return (await rows(db, sql))[0];
+    } finally {
+      await db.exec('reset role');
+    }
+  };
+  const overview = async (who) => (await as(who, 'select public.console_overview() as o')).o;
+  const people = ['owner', 'coowner', 'cashier', 'poster', 'wallet', 'idle'];
+  const all = async () => {
+    const list = [];
+    for (const who of people) list.push(await overview(who));
+    return list;
+  };
+  const before = await all();
+  await db.exec(read('supabase/migrations', RF_STARTED));
+  assert.deepEqual(await all(), before, 'nothing changes for anyone until they open it');
+
+  const organizations = await rows(db, 'select * from iam.organizations order by id');
+  for (const who of ['idle', 'cashier', 'wallet', 'cashier']) await as(who, 'select public.reachflow_start()');
+  assert.deepEqual((await overview('idle')).apps, ['reachflow']);
+  assert.deepEqual((await overview('cashier')).apps, ['bazaros', 'reachflow']);
+  assert.deepEqual((await overview('coowner')).apps, ['bazaros']);
+  assert.equal(Number((await rows(db, 'select balance_bdt as b from public.reachflow_wallets where user_id = $1', [id.wallet]))[0].b), 500);
+  await db.exec(`update iam.sync_runs set last_run = '-infinity'`);
+  assert.equal((await overview('cashier')).org.name, 'Rahim Store', 'their organization stays the same');
+  assert.deepEqual(await rows(db, 'select * from iam.organizations order by id'), organizations);
+
+  await db.query(`update iam.app_entitlements set is_active = false where app_slug = 'reachflow'`);
+  assert.deepEqual([(await overview('wallet')).apps, (await overview('wallet')).apps_off], [[], ['reachflow']]);
+
+  await assert.rejects(as('nobody', 'select public.reachflow_start()'), /not_authorized/);
+  await db.exec('set role anon');
+  await assert.rejects(db.query('select public.reachflow_start()'), /permission denied/);
 });
 
 test('admin: only super admins get in, and every change is applied and logged', async () => {
