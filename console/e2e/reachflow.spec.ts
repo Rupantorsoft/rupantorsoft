@@ -31,7 +31,11 @@ test.beforeEach(async ({ request, context }) => {
   await request.get(`${MOCK}/test/reset`);
   await serveSite(context);
 });
-test.afterEach(({ request }) => request.get(`${MOCK}/test/life?seconds=3600`));
+test.afterEach(async ({ request, context }) => {
+  // A page can still be asking for something when its test ends.
+  await context.unrouteAll({ behavior: "ignoreErrors" });
+  await request.get(`${MOCK}/test/life?seconds=3600`);
+});
 
 test("a visitor logs in on the shared page and comes back to the page they wanted", async ({ page }) => {
   await login(page, "boss@example.com", undefined, `${DASHBOARD}?platform=facebook`);
@@ -56,6 +60,16 @@ test("the old login page leads to the shared one", async ({ page }) => {
   await expect(page).toHaveURL("/auth/login?next=%2Fsaas%2Freachflow%2Fwallet%2F");
   await page.goto("/saas/reachflow/login/?mode=signup&next=https://evil.example/");
   await expect(page).toHaveURL("/auth/signup?next=%2Fsaas%2Freachflow%2Fdashboard%2F");
+});
+
+test("ReachFlow moves to the person's own software once they open it", async ({ page }) => {
+  await login(page, "newcomer@example.com");
+  const started = page.waitForResponse((response) => response.url().endsWith("/rpc/reachflow_start"));
+  await page.getByRole("button", { name: "ReachFlow শুরু করুন" }).click();
+  await expect(page).toHaveURL(DASHBOARD);
+  await started;
+  await page.goto("/app");
+  await expect(page.getByRole("region", { name: "আপনার সফটওয়্যার" }).getByRole("button", { name: "ReachFlow ওপেন করুন" })).toBeVisible();
 });
 
 test("logging out in one tab closes the others when they are looked at", async ({ page, context }) => {

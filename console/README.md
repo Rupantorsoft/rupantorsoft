@@ -105,3 +105,5 @@ npm run e2e                     # login, console and admin against a stand-in fo
     Its header says how to undo it.
 11. Run `../supabase/migrations/20261230000000_postpilot_app_off.sql`, after Post Pilot itself uses the shared login. Until
     then turning Post Pilot off only hides it in `/app`. Its header says how to undo it.
+12. Run `../supabase/migrations/20270101000000_reachflow_started.sql`. Until then `/app` lists ReachFlow as started only after
+    a top-up or an order. Its header says how to undo it.

@@ -668,6 +668,8 @@ export async function mountShell(active, session) {
       stopPage('ReachFlow এখন আপনার জন্য বন্ধ আছে', 'আপনার ওয়ালেটের টাকা আর চলমান অর্ডার ঠিক আছে। আবার চালু করতে Facebook-এ আমাদের মেসেজ দিন।');
       throw new Error('ReachFlow is turned off for this customer');
     }
+    // Lists ReachFlow under "আপনার সফটওয়্যার" in /app from now on. The page doesn't wait for it.
+    supabase.rpc('reachflow_start').then(({ error }) => error && console.error('[reachflow] start', error));
   }
   return { isAdmin: Boolean(isAdmin), refreshBalance, setBalance };
 }
