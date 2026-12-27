@@ -55,7 +55,7 @@ The header and footer have one source: `src/partials/header.html` and
 `src/partials/footer.html`. Edit those, then run `npm run build`, which copies
 them into every page between the `<!-- shared:header -->` and
 `<!-- shared:footer -->` markers and marks the current page. New public pages
-go in the list in `scripts/build-layout.mjs`. BazarOS is a separate app with its
+go in the list in `src/build-layout.mjs`. BazarOS is a separate app with its
 own copy in `bazaros/src/components/site-header.tsx` and `site-footer.tsx`.
 
 The contact form sends `name`, `email`, `message`, and, when filled in, `phone`

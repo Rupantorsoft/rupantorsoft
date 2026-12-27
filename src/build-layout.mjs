@@ -4,7 +4,8 @@
  * The site is served as plain HTML files, so each page needs its own copy in the
  * file. Edit the partial, never the copy: this script replaces everything between
  * <!-- shared:header --> and <!-- /shared:header --> (same for footer), and marks
- * the current page in the menu. Runs as part of `npm run build`.
+ * the current page in the menu. Runs as part of `npm run build`, on Vercel too, so it
+ * can't live in scripts/ (.vercelignore leaves that folder out).
  */
 import { readFile, writeFile } from 'node:fs/promises';
 
