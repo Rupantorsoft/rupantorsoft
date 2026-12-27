@@ -232,7 +232,7 @@
   }
 
   .product-preview {
-    @apply mt-auto min-h-[15.25rem] border-t border-white/10 bg-ink-950/60 px-6 py-5;
+    @apply mt-auto min-h-[15.75rem] border-t border-white/10 bg-ink-950/60 px-6 py-5;
   }
 
   /* Homepage hero: a small linked preview of each product */
