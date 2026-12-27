@@ -245,16 +245,10 @@
     @apply absolute -left-[19px] top-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-400 font-title text-lg font-bold text-ink-950 md:-top-[19px] md:left-0;
   }
 
-  /* Game banner: sunburst, striped tea-stall awning and gold trim, as in the game's own art */
+  /* Homepage game banner: site navy, with a cyan glow behind the phone */
   .game-banner {
-    @apply relative overflow-hidden rounded-3xl border-2 border-amber-400;
-    background: repeating-conic-gradient(from 0deg at 72% 55%, #0f6b61 0deg 7deg, #0c5a52 7deg 14deg);
-  }
-
-  .game-awning {
-    height: 2.25rem;
-    background: repeating-linear-gradient(90deg, #b91c1c 0 2rem, #fde68a 2rem 4rem);
-    mask: linear-gradient(#000 0 0) top / 100% 1.25rem no-repeat, radial-gradient(circle at 50% 0, #000 0.98rem, transparent 1rem) 0 1.2rem / 2rem 1rem repeat-x;
+    @apply relative overflow-hidden rounded-3xl border border-brand-400/30 bg-ink-900;
+    background-image: radial-gradient(circle at 80% 75%, rgba(34, 205, 240, 0.28), transparent 45%);
   }
 
   .card-title {
