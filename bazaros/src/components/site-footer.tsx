@@ -5,6 +5,8 @@ import { withBasePath } from "@/lib/config";
 import { toBanglaDigits } from "@/lib/money";
 import type { Lang } from "@/i18n/config";
 
+const LABELS = { whatsapp: "WhatsApp", facebook: "Facebook", linkedin: "LinkedIn", github: "GitHub" } as const;
+
 /** The rupantorsoft.com footer (same layout and links as src/partials/footer.html on the static site). */
 export function SiteFooter({ t, lang }: { t: Dictionary; lang: Lang }) {
   const year = String(new Date().getFullYear());
@@ -46,9 +48,9 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Lang }) {
             </a>
             <p className="mt-3 max-w-xs text-slate-400">{t.footer.tagline}</p>
             <ul className="mt-5 flex items-center gap-2" aria-label={t.footer.social}>
-              {(["facebook", "linkedin", "github"] as const).map((name) => (
+              {(["whatsapp", "facebook", "linkedin", "github"] as const).map((name) => (
                 <li key={name}>
-                  <a href={SITE_LINKS[name]} target="_blank" rel="noopener noreferrer" aria-label={name[0]!.toUpperCase() + name.slice(1)} className="social-link">
+                  <a href={SITE_LINKS[name]} target="_blank" rel="noopener noreferrer" aria-label={LABELS[name]} className="social-link">
                     <SocialIcon name={name} className="size-5" />
                   </a>
                 </li>

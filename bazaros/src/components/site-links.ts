@@ -9,6 +9,7 @@ export const SITE_LINKS = {
   tongErAdda: `${SITE}/games/tong-er-adda`,
   privacy: `${SITE}/privacy`,
   dataDeletion: `${SITE}/data-deletion`,
+  whatsapp: "https://wa.me/8801349070060",
   facebook: "https://facebook.com/RupantorSoft",
   linkedin: "https://linkedin.com/company/rupantorsoft",
   github: "https://github.com/Rupantorsoft",
