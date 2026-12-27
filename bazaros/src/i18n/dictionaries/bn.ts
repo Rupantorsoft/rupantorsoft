@@ -46,6 +46,13 @@ const bn: Dictionary = {
     backToBazaros: "BazarOS-এ ফিরে যান",
   },
   footer: {
+    tagline: "আমরা বাংলাদেশের ব্যবসা ও স্টার্টআপের জন্য অ্যাপ, ওয়েবসাইট আর সফটওয়্যার বানাই। পাশাপাশি চালাই নিজেদের সফটওয়্যার ও গেম।",
+    software: "সফটওয়্যার",
+    gamesAndServices: "গেম ও সেবা",
+    tongErAdda: "টং-এর আড্ডা",
+    services: "সেবাসমূহ",
+    contact: "যোগাযোগ",
+    legal: "আইনি",
     social: "সোশ্যাল মিডিয়া",
     privacy: "প্রাইভেসি পলিসি",
     dataDeletion: "ডেটা মুছে ফেলা",

@@ -25,7 +25,7 @@
   <!-- Fonts (same as the homepage) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 
   <!-- Styles: built from src/styles.css with `npm run build` -->
   <link rel="stylesheet" href="/assets/css/styles.css">
@@ -37,122 +37,97 @@
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-400 focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-950">মূল অংশে যান</a>
 
-  <!-- ===== Header (shared navbar, same as the homepage) ===== -->
-  <header class="fixed inset-x-0 top-0 z-50 transition-colors duration-300" data-header>
-    <nav class="container-page flex items-center justify-between py-4" aria-label="প্রধান নেভিগেশন">
-      <a href="/" class="flex items-center gap-3" aria-label="Rupantorsoft — হোম">
+  <!-- shared:header -->
+  <header class="site-header" data-header>
+    <div class="container-page flex h-[72px] items-center gap-2">
+      <a href="/" class="mr-auto flex shrink-0 items-center gap-2 min-[360px]:gap-2.5 xl:mr-4" aria-label="Rupantorsoft — হোম">
         <img src="/assets/img/logo-96.webp" alt="" width="40" height="40" class="h-10 w-10">
-        <span class="font-display text-sm font-bold tracking-tight text-white min-[360px]:text-xl">Rupantor<span class="text-brand-400">soft</span></span>
+        <span class="font-display text-lg font-bold tracking-tight text-white min-[360px]:text-xl">Rupantor<span class="text-brand-400">soft</span></span>
       </a>
 
-      <ul class="hidden items-center gap-5 whitespace-nowrap text-sm font-medium xl:flex">
-        <li class="relative" data-dropdown>
-          <button type="button" class="nav-link inline-flex items-center gap-1" aria-expanded="false" aria-controls="nav-software-menu" data-dropdown-toggle>
+      <!-- One menu for every screen: a bar from 1280px up, a full-screen drawer with accordions below that. -->
+      <nav id="site-nav" class="site-nav" aria-label="প্রধান নেভিগেশন">
+        <ul class="site-nav-links">
+          <li class="relative" data-dropdown>
+          <button type="button" class="nav-item is-current" aria-expanded="false" aria-controls="nav-software-menu" data-dropdown-toggle>
             আমাদের সফটওয়্যার
             <svg class="icon h-4 w-4 transition-transform" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"/></svg>
           </button>
-          <div id="nav-software-menu" class="dropdown-panel">
+          <div id="nav-software-menu" class="dropdown-panel is-wide">
             <div class="dropdown-card">
-              <a href="/saas/postpilot" class="flex gap-3 rounded-xl p-3 transition hover:bg-white/5">
-                <span class="icon-tile h-10 w-10"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-bot"/></svg></span>
-                <span>
-                  <span class="flex items-center gap-2 font-display text-base font-bold text-white">Post Pilot <span class="pill-live">বেটা লাইভ</span></span>
-                  <span class="mt-0.5 block text-sm text-slate-400">Facebook পেজ অটো-পাইলট (AI)</span>
-                </span>
-              </a>
-              <a href="/saas/reachflow" class="mt-1 flex gap-3 rounded-xl p-3 transition hover:bg-white/5">
-                <span class="icon-tile h-10 w-10"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-trending-up"/></svg></span>
-                <span>
-                  <span class="flex items-center gap-2 font-display text-base font-bold text-white">ReachFlow <span class="pill-live">নতুন</span></span>
-                  <span class="mt-0.5 block text-sm text-slate-400">সোশ্যাল মিডিয়া গ্রোথ: লাইক, ফলোয়ার, ভিউ</span>
-                </span>
-              </a>
-              <a href="/saas/bazaros" class="mt-1 flex gap-3 rounded-xl p-3 transition hover:bg-white/5">
-                <span class="icon-tile h-10 w-10"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-shopping-bag"/></svg></span>
-                <span>
-                  <span class="flex items-center gap-2 font-display text-base font-bold text-white">BazarOS <span class="pill-live">নতুন</span></span>
-                  <span class="mt-0.5 block text-sm text-slate-400">দোকানের POS, স্টক, বাকি খাতা ও ক্যাশ</span>
-                </span>
-              </a>
-              <a href="/saas" class="mt-1 block rounded-xl border-t border-white/5 px-3 py-2.5 text-sm font-semibold text-brand-300 transition hover:bg-white/5">সব সফটওয়্যার দেখুন →</a>
+              <ul class="menu-list">
+              <li>
+                <a href="/saas/postpilot" class="menu-link">
+                  <span class="icon-tile h-10 w-10"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-bot"/></svg></span>
+                  <span>
+                    <span class="flex flex-wrap items-center gap-x-2 font-display text-base font-bold text-white">Post Pilot <span class="pill-live">বেটা লাইভ</span></span>
+                    <span class="mt-0.5 block text-sm text-slate-400">Facebook পেজ অটো-পাইলট (AI)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/saas/reachflow" class="menu-link">
+                  <span class="icon-tile h-10 w-10"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-trending-up"/></svg></span>
+                  <span>
+                    <span class="flex flex-wrap items-center gap-x-2 font-display text-base font-bold text-white">ReachFlow <span class="pill-live">নতুন</span></span>
+                    <span class="mt-0.5 block text-sm text-slate-400">সোশ্যাল মিডিয়া গ্রোথ: লাইক, ফলোয়ার, ভিউ</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="/saas/bazaros" class="menu-link">
+                  <span class="icon-tile h-10 w-10"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-shopping-bag"/></svg></span>
+                  <span>
+                    <span class="flex flex-wrap items-center gap-x-2 font-display text-base font-bold text-white">BazarOS <span class="pill-live">নতুন</span></span>
+                    <span class="mt-0.5 block text-sm text-slate-400">দোকানের POS, স্টক, বাকি খাতা ও ক্যাশ</span>
+                  </span>
+                </a>
+              </li>
+              </ul>
+              <a href="/saas" class="menu-all" aria-current="page">সব সফটওয়্যার দেখুন →</a>
             </div>
           </div>
         </li>
-        <li class="relative" data-dropdown>
-          <button type="button" class="nav-link inline-flex items-center gap-1" aria-expanded="false" aria-controls="nav-games-menu" data-dropdown-toggle>
+          <li class="relative" data-dropdown>
+          <button type="button" class="nav-item" aria-expanded="false" aria-controls="nav-games-menu" data-dropdown-toggle>
             আমাদের গেম
             <svg class="icon h-4 w-4 transition-transform" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"/></svg>
           </button>
           <div id="nav-games-menu" class="dropdown-panel">
             <div class="dropdown-card">
-              <a href="/games/tong-er-adda" class="flex gap-3 rounded-xl p-3 transition hover:bg-white/5">
-                <img src="/assets/img/games/tong-er-adda/icon-192.webp" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-xl ring-1 ring-amber-400/50">
-                <span>
-                  <span class="flex items-center gap-2 font-display text-base font-bold text-white">টং-এর আড্ডা <span class="pill-live">ফ্রি গেম</span></span>
-                  <span class="mt-0.5 block text-sm text-slate-400">চায়ের টং দোকানের মার্জ গেম (Android)</span>
-                </span>
-              </a>
-              <a href="/games" class="mt-1 block rounded-xl border-t border-white/5 px-3 py-2.5 text-sm font-semibold text-brand-300 transition hover:bg-white/5">সব গেম দেখুন →</a>
+              <ul class="menu-list">
+              <li>
+                <a href="/games/tong-er-adda" class="menu-link">
+                  <img src="/assets/img/games/tong-er-adda/icon-192.webp" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-xl">
+                  <span>
+                    <span class="flex flex-wrap items-center gap-x-2 font-display text-base font-bold text-white">টং-এর আড্ডা <span class="pill-live">ফ্রি গেম</span></span>
+                    <span class="mt-0.5 block text-sm text-slate-400">চায়ের টং দোকানের মার্জ গেম (Android)</span>
+                  </span>
+                </a>
+              </li>
+              </ul>
+              <a href="/games" class="menu-all">সব গেম দেখুন →</a>
             </div>
           </div>
         </li>
-        <li><a href="/#services" class="nav-link">সেবাসমূহ</a></li>
-        <li><a href="/#process" class="nav-link">কাজের ধাপ</a></li>
-        <li><a href="/#why-us" class="nav-link">কেন আমরা</a></li>
-        <li><button type="button" class="nav-link inline-flex items-center gap-1.5" data-lang-toggle></button></li>
-        <li><a href="/app" class="btn-ghost px-5 py-2.5">লগইন / কনসোল</a></li>
-        <li><a href="/#contact" class="btn-primary px-5 py-2.5">ফ্রি পরামর্শ নিন</a></li>
-      </ul>
+          <li><a href="/#services" class="nav-item">সেবাসমূহ</a></li>
+          <li><a href="/#process" class="nav-item">কাজের ধাপ</a></li>
+          <li><a href="/#why-us" class="nav-item">কেন আমরা</a></li>
+        </ul>
+        <div class="site-nav-actions">
+          <a href="/app" class="btn-ghost px-4 py-2.5">লগইন / কনসোল</a>
+          <a href="/#contact" class="btn-primary px-4 py-2.5">ফ্রি পরামর্শ নিন</a>
+        </div>
+      </nav>
 
-      <div class="flex items-center gap-1 xl:hidden">
-        <button type="button" class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white" data-lang-toggle></button>
-        <button type="button" class="rounded-lg p-2 text-white" data-menu-breakpoint="1280px" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-          <svg class="icon h-6 w-6" aria-hidden="true" data-icon-open><use href="/assets/img/icons.svg#i-menu"/></svg>
-          <svg class="icon hidden h-6 w-6" aria-hidden="true" data-icon-close><use href="/assets/img/icons.svg#i-x"/></svg>
-        </button>
-      </div>
-    </nav>
-
-    <div id="mobile-menu" class="border-t border-white/10 bg-ink-900/95 backdrop-blur-lg xl:hidden" hidden>
-      <ul class="container-page flex flex-col gap-1 py-4 text-base">
-        <li class="px-3 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">আমাদের সফটওয়্যার</li>
-        <li>
-          <a href="/saas/postpilot" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-white/5">
-            <span class="icon-tile h-9 w-9 rounded-lg"><svg class="icon h-4 w-4" aria-hidden="true"><use href="/assets/img/icons.svg#i-bot"/></svg></span>
-            <span><span class="flex items-center gap-2 font-semibold text-white">Post Pilot <span class="pill-live">বেটা লাইভ</span></span><span class="block text-sm text-slate-400">Facebook পেজ অটো-পাইলট (AI)</span></span>
-          </a>
-        </li>
-        <li>
-          <a href="/saas/reachflow" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-white/5">
-            <span class="icon-tile h-9 w-9 rounded-lg"><svg class="icon h-4 w-4" aria-hidden="true"><use href="/assets/img/icons.svg#i-trending-up"/></svg></span>
-            <span><span class="flex items-center gap-2 font-semibold text-white">ReachFlow <span class="pill-live">নতুন</span></span><span class="block text-sm text-slate-400">সোশ্যাল মিডিয়া গ্রোথ: লাইক, ফলোয়ার, ভিউ</span></span>
-          </a>
-        </li>
-        <li>
-          <a href="/saas/bazaros" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-white/5">
-            <span class="icon-tile h-9 w-9 rounded-lg"><svg class="icon h-4 w-4" aria-hidden="true"><use href="/assets/img/icons.svg#i-shopping-bag"/></svg></span>
-            <span><span class="flex items-center gap-2 font-semibold text-white">BazarOS <span class="pill-live">নতুন</span></span><span class="block text-sm text-slate-400">দোকানের POS, স্টক, বাকি খাতা ও ক্যাশ</span></span>
-          </a>
-        </li>
-        <li><a href="/saas" class="block rounded-lg px-3 py-2 text-sm font-semibold text-brand-300 hover:bg-white/5">সব সফটওয়্যার দেখুন →</a></li>
-        <li class="my-2 border-t border-white/10"></li>
-        <li class="px-3 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">আমাদের গেম</li>
-        <li>
-          <a href="/games/tong-er-adda" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-white/5">
-            <img src="/assets/img/games/tong-er-adda/icon-192.webp" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-lg ring-1 ring-amber-400/50">
-            <span><span class="flex items-center gap-2 font-semibold text-white">টং-এর আড্ডা <span class="pill-live">ফ্রি গেম</span></span><span class="block text-sm text-slate-400">চায়ের টং দোকানের মার্জ গেম (Android)</span></span>
-          </a>
-        </li>
-        <li><a href="/games" class="block rounded-lg px-3 py-2 text-sm font-semibold text-brand-300 hover:bg-white/5">সব গেম দেখুন →</a></li>
-        <li class="my-2 border-t border-white/10"></li>
-        <li><a href="/#services" class="block rounded-lg px-3 py-2 hover:bg-white/5">সেবাসমূহ</a></li>
-        <li><a href="/#process" class="block rounded-lg px-3 py-2 hover:bg-white/5">কাজের ধাপ</a></li>
-        <li><a href="/#why-us" class="block rounded-lg px-3 py-2 hover:bg-white/5">কেন আমরা</a></li>
-        <li class="pt-2"><a href="/app" class="btn-ghost w-full px-5 py-3">লগইন / কনসোল</a></li>
-        <li class="pt-2"><a href="/#contact" class="btn-primary w-full px-5 py-3">ফ্রি পরামর্শ নিন</a></li>
-      </ul>
+      <button type="button" class="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white" data-lang-toggle></button>
+      <button type="button" class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-white transition hover:bg-white/10 xl:hidden" data-menu-breakpoint="1280px" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <svg class="icon h-6 w-6" aria-hidden="true" data-icon-open><use href="/assets/img/icons.svg#i-menu"/></svg>
+        <svg class="icon hidden h-6 w-6" aria-hidden="true" data-icon-close><use href="/assets/img/icons.svg#i-x"/></svg>
+      </button>
     </div>
   </header>
+  <!-- /shared:header -->
 
   <main id="main" class="pt-[72px]">
     <!-- ===== Hero ===== -->
@@ -167,7 +142,7 @@
     </section>
 
     <!-- ===== Flagship: Post Pilot ===== -->
-    <section id="products" class="scroll-mt-24 pb-20" aria-labelledby="postpilot-title">
+    <section id="products" class="scroll-mt-24 pb-6" aria-labelledby="postpilot-title">
       <div class="container-page">
         <article class="reveal overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02]">
           <div class="grid lg:grid-cols-[1.1fr_1fr]">
@@ -182,11 +157,11 @@
               <p class="text-xl font-semibold leading-9 text-slate-100">মাত্র ৫ মিনিটে আপনার পেজের পুরো ৩০ দিনের কনটেন্ট — বাংলা বা বাংলিশে, আপনার ব্র্যান্ডের নিজস্ব ভাষায়।</p>
               <p class="mt-3 leading-8 text-slate-400">পেজ কানেক্ট করুন, AI আপনার Brand DNA শিখে নেবে। তারপর চ্যাটে বলুন কী চান — পোস্ট, ছবি, প্রথম কমেন্ট আর সঠিক সময়ে শিডিউল, সব হয়ে যাবে অটোমেটিক।</p>
               <ul class="mt-6 flex flex-wrap gap-2" aria-label="মূল ফিচার">
-                <li class="feature-pill">🇧🇩 বাংলা ও বাংলিশ</li>
-                <li class="feature-pill">🧠 Brand DNA</li>
-                <li class="feature-pill">💬 AI চ্যাট</li>
-                <li class="feature-pill">📅 অটো শিডিউল (BST)</li>
-                <li class="feature-pill">🔒 অফিশিয়াল Meta API</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-message-circle"/></svg> বাংলা ও বাংলিশ</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-brain"/></svg> Brand DNA</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-bot"/></svg> AI চ্যাট</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"/></svg> অটো শিডিউল (BST)</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield-check"/></svg> অফিশিয়াল Meta API</li>
               </ul>
               <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="/saas/postpilot" class="btn-outline px-6 py-3">বিস্তারিত দেখুন →</a>
@@ -195,8 +170,8 @@
             </div>
 
             <!-- Mini preview -->
-            <div class="border-t border-white/10 bg-ink-900/60 p-5 md:p-8 lg:border-l lg:border-t-0" aria-hidden="true">
-              <div class="h-full rounded-2xl border border-white/10 bg-ink-950 p-4 text-sm">
+            <div class="flex items-center border-t border-white/10 bg-ink-900/60 p-5 md:p-8 lg:border-l lg:border-t-0" aria-hidden="true">
+              <div class="w-full rounded-2xl border border-white/10 bg-ink-950 p-5 text-base">
                 <div class="mb-4 flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span><span class="ml-2 font-head text-xs font-semibold text-slate-400">Post Pilot Studio</span></div>
                 <div class="space-y-3">
                   <p class="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand-400 px-3.5 py-2 font-medium text-ink-950">আগামী ৩০ দিনের শীতের অফারের পোস্ট বানাও, দিনে ২টা</p>
@@ -215,7 +190,7 @@
     </section>
 
     <!-- ===== ReachFlow ===== -->
-    <section class="pb-20" aria-labelledby="reachflow-title">
+    <section class="pb-6" aria-labelledby="reachflow-title">
       <div class="container-page">
         <article class="reveal overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02]">
           <div class="grid lg:grid-cols-[1.1fr_1fr]">
@@ -230,11 +205,11 @@
               <p class="text-xl font-semibold leading-9 text-slate-100">আপনার পোস্ট, ভিডিও আর পেজে লাইক, ফলোয়ার, ভিউ ও কমেন্ট, ধাপে ধাপে স্বাভাবিক গতিতে।</p>
               <p class="mt-3 leading-8 text-slate-400">লিংক দিন, সার্ভিস বাছুন, টাকায় পরিষ্কার দাম দেখে অর্ডার করুন। Natural Flow দিয়ে ডেলিভারি কয়েক ঘণ্টা বা দিনে ভাগ করে দিন। যা ডেলিভারি হয়নি তার টাকা নিজে থেকেই ওয়ালেটে ফেরত আসে।</p>
               <ul class="mt-6 flex flex-wrap gap-2" aria-label="মূল ফিচার">
-                <li class="feature-pill">📱 Facebook, Instagram, TikTok, YouTube</li>
-                <li class="feature-pill">🌊 Natural Flow</li>
-                <li class="feature-pill">৳ টাকায় দাম</li>
-                <li class="feature-pill">↩️ অটো রিফান্ড</li>
-                <li class="feature-pill">🔒 পাসওয়ার্ড লাগে না</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-smartphone"/></svg> Facebook, Instagram, TikTok, YouTube</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-waves"/></svg> Natural Flow</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-wallet"/></svg> টাকায় দাম</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-refresh-cw"/></svg> অটো রিফান্ড</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg> পাসওয়ার্ড লাগে না</li>
               </ul>
               <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="/saas/reachflow" class="btn-outline px-6 py-3">বিস্তারিত দেখুন →</a>
@@ -243,12 +218,12 @@
             </div>
 
             <!-- Mini preview -->
-            <div class="border-t border-white/10 bg-ink-900/60 p-5 md:p-8 lg:border-l lg:border-t-0" aria-hidden="true">
-              <div class="h-full rounded-2xl border border-white/10 bg-ink-950 p-4 text-sm">
+            <div class="flex items-center border-t border-white/10 bg-ink-900/60 p-5 md:p-8 lg:border-l lg:border-t-0" aria-hidden="true">
+              <div class="w-full rounded-2xl border border-white/10 bg-ink-950 p-5 text-base">
                 <div class="mb-4 flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span><span class="ml-2 font-head text-xs font-semibold text-slate-400">ReachFlow</span></div>
                 <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5"><span class="font-semibold text-white">Instagram Likes</span><span class="rounded-full bg-brand-400/15 px-2 py-0.5 text-xs font-semibold text-brand-200">In progress</span></div>
-                <div class="mt-4 flex h-24 items-end gap-1.5">
-                  <span class="flex-1 rounded-t bg-gradient-to-t from-brand-500/50 to-brand-300" style="height:30%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-brand-500/50 to-brand-300" style="height:42%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-brand-500/50 to-brand-300" style="height:51%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-brand-500/50 to-brand-300" style="height:63%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-brand-500/50 to-brand-300" style="height:72%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-brand-500/50 to-brand-300" style="height:84%"></span><span class="flex-1 rounded-t bg-gradient-to-t from-brand-500/50 to-brand-300" style="height:100%"></span>
+                <div class="mt-5 flex h-36 items-end gap-1.5">
+                  <span class="flex-1 rounded-t bg-brand-400/60" style="height:30%"></span><span class="flex-1 rounded-t bg-brand-400/60" style="height:42%"></span><span class="flex-1 rounded-t bg-brand-400/60" style="height:51%"></span><span class="flex-1 rounded-t bg-brand-400/60" style="height:63%"></span><span class="flex-1 rounded-t bg-brand-400/60" style="height:72%"></span><span class="flex-1 rounded-t bg-brand-400/60" style="height:84%"></span><span class="flex-1 rounded-t bg-brand-400/60" style="height:100%"></span>
                 </div>
                 <p class="mt-4 rounded-xl border border-brand-400/20 bg-brand-400/5 px-3 py-2.5 text-brand-100">200 likes every 60 mins for 5 hours</p>
               </div>
@@ -259,7 +234,7 @@
     </section>
 
     <!-- ===== BazarOS ===== -->
-    <section class="pb-20" aria-labelledby="bazaros-title">
+    <section class="pb-16 md:pb-24" aria-labelledby="bazaros-title">
       <div class="container-page">
         <article class="reveal overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02]">
           <div class="grid lg:grid-cols-[1.1fr_1fr]">
@@ -274,11 +249,11 @@
               <p class="text-xl font-semibold leading-9 text-slate-100">দোকানের পুরো হিসাব এক স্ক্রিনে: বিক্রি, স্টক, বাকি আর ক্যাশ।</p>
               <p class="mt-3 leading-8 text-slate-400">কাউন্টারে বারকোড স্ক্যান করে বিক্রি, একই বিলে ক্যাশ + বিকাশ + বাকি, বাংলায় থার্মাল রসিদ। ইন্টারনেট চলে গেলেও বিক্রি থামে না। দিনের শেষে ক্যাশ মিলানো, আর প্রতিটি বাতিল বিল বা দাম বদলের রেকর্ড থাকে।</p>
               <ul class="mt-6 flex flex-wrap gap-2" aria-label="মূল ফিচার">
-                <li class="feature-pill">🧾 কাউন্টার POS</li>
-                <li class="feature-pill">📦 স্টক</li>
-                <li class="feature-pill">📒 বাকি খাতা</li>
-                <li class="feature-pill">💸 ক্যাশ ফ্লো ও খরচ</li>
-                <li class="feature-pill">📴 অফলাইনেও চলে</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-receipt-text"/></svg> কাউন্টার POS</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-package"/></svg> স্টক</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-book-open"/></svg> বাকি খাতা</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-banknote"/></svg> ক্যাশ ফ্লো ও খরচ</li>
+                <li class="feature-pill"><svg class="icon h-4 w-4 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-wifi-off"/></svg> অফলাইনেও চলে</li>
               </ul>
               <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="/saas/bazaros" class="btn-outline px-6 py-3">বিস্তারিত দেখুন →</a>
@@ -287,11 +262,13 @@
             </div>
 
             <!-- Mini preview -->
-            <div class="border-t border-white/10 bg-ink-900/60 p-5 md:p-8 lg:border-l lg:border-t-0" aria-hidden="true">
-              <div class="h-full rounded-2xl border border-white/10 bg-ink-950 p-4 text-sm">
+            <div class="flex items-center border-t border-white/10 bg-ink-900/60 p-5 md:p-8 lg:border-l lg:border-t-0" aria-hidden="true">
+              <div class="w-full rounded-2xl border border-white/10 bg-ink-950 p-5 text-base">
                 <div class="mb-4 flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span><span class="ml-2 font-head text-xs font-semibold text-slate-400">BazarOS</span></div>
                 <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5"><span class="font-semibold text-white">সয়াবিন তেল ১ লিটার × ২</span><span class="font-semibold text-brand-200">৳৩৫০</span></div>
-                <div class="mt-2 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5"><span class="text-slate-300">ক্যাশ ৳২০০ · বিকাশ ৳১০০ · বাকি ৳৫০</span><span class="rounded-full bg-emerald-400/15 px-2 py-0.5 text-xs font-semibold text-emerald-200">সিঙ্ক</span></div>
+                <div class="mt-2 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5"><span class="font-semibold text-white">ডিম ১ ডজন × ১</span><span class="font-semibold text-brand-200">৳১৪০</span></div>
+                <div class="mt-4 flex items-baseline justify-between px-3"><span class="text-slate-300">মোট</span><span class="font-title text-3xl font-bold text-white">৳৪৯০</span></div>
+                <div class="mt-3 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5"><span class="text-slate-300">ক্যাশ ৳২৪০ · বিকাশ ৳২০০ · বাকি ৳৫০</span><span class="rounded-full bg-emerald-400/15 px-2 py-0.5 text-xs font-semibold text-emerald-200">সিঙ্ক</span></div>
                 <p class="mt-4 rounded-xl border border-brand-400/20 bg-brand-400/5 px-3 py-2.5 text-brand-100">আজকের ক্যাশ মিলেছে: ৳৫,৬২২.৫০</p>
               </div>
             </div>
@@ -364,23 +341,47 @@
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
-  <footer class="border-t border-white/5 py-12">
-    <div class="container-page flex flex-col items-center justify-between gap-6 md:flex-row">
-      <a href="/" class="font-display text-xl font-bold text-white">Rupantor<span class="text-brand-400">soft</span></a>
-
-      <ul class="flex items-center gap-3" aria-label="সোশ্যাল মিডিয়া"><li><a href="https://facebook.com/RupantorSoft" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link block"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-facebook"/></svg></a></li><li><a href="https://linkedin.com/company/rupantorsoft" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link block"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-linkedin"/></svg></a></li><li><a href="https://github.com/Rupantorsoft" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link block"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg></a></li></ul>
-
-      <div class="flex flex-col items-center gap-2 md:items-end">
-        <ul class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-slate-400">
-          <li><a href="/saas" class="nav-link">আমাদের সফটওয়্যার</a></li>
-          <li><a href="/games" class="nav-link">আমাদের গেম</a></li>
-          <li><a href="/privacy" class="nav-link">প্রাইভেসি পলিসি</a></li>
-          <li><a href="/data-deletion" class="nav-link">ডেটা মুছে ফেলা</a></li>
-        </ul>
-        <p class="text-sm text-slate-400">&copy; <span data-year>২০২৬</span> Rupantorsoft. সর্বস্বত্ব সংরক্ষিত।</p>
+  <!-- shared:footer -->
+  <footer class="border-t border-white/10 bg-ink-950 pb-8 pt-14">
+    <div class="container-page">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div class="col-span-2 md:col-span-1">
+          <a href="/" class="font-display text-xl font-bold text-white">Rupantor<span class="text-brand-400">soft</span></a>
+          <p class="mt-3 max-w-xs text-slate-400">আমরা বাংলাদেশের ব্যবসা ও স্টার্টআপের জন্য অ্যাপ, ওয়েবসাইট আর সফটওয়্যার বানাই। পাশাপাশি চালাই নিজেদের সফটওয়্যার ও গেম।</p>
+          <ul class="mt-5 flex items-center gap-2" aria-label="সোশ্যাল মিডিয়া">
+            <li><a href="https://wa.me/8801349070060" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-whatsapp"/></svg></a></li>
+            <li><a href="https://facebook.com/RupantorSoft" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-facebook"/></svg></a></li>
+            <li><a href="https://linkedin.com/company/rupantorsoft" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-linkedin"/></svg></a></li>
+            <li><a href="https://github.com/Rupantorsoft" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg></a></li>
+          </ul>
+        </div>
+        <nav aria-labelledby="footer-software">
+          <h2 id="footer-software" class="footer-heading">সফটওয়্যার</h2>
+          <ul class="mt-3">
+            <li><a href="/saas/postpilot" class="footer-link">Post Pilot</a></li>
+            <li><a href="/saas/reachflow" class="footer-link">ReachFlow</a></li>
+            <li><a href="/saas/bazaros" class="footer-link">BazarOS</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-games">
+          <h2 id="footer-games" class="footer-heading">গেম ও সেবা</h2>
+          <ul class="mt-3">
+            <li><a href="/games/tong-er-adda" class="footer-link">টং-এর আড্ডা</a></li>
+            <li><a href="/#services" class="footer-link">সেবাসমূহ</a></li>
+            <li><a href="/#contact" class="footer-link">যোগাযোগ</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-legal">
+          <h2 id="footer-legal" class="footer-heading">আইনি</h2>
+          <ul class="mt-3">
+            <li><a href="/privacy" class="footer-link">প্রাইভেসি পলিসি</a></li>
+            <li><a href="/data-deletion" class="footer-link">ডেটা মুছে ফেলা</a></li>
+          </ul>
+        </nav>
       </div>
+      <p class="mt-12 border-t border-white/10 pt-6 text-sm text-slate-400">&copy; <span data-year>২০২৬</span> Rupantorsoft. সর্বস্বত্ব সংরক্ষিত।</p>
     </div>
   </footer>
+  <!-- /shared:footer -->
 </body>
 </html>

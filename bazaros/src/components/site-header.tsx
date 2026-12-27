@@ -129,7 +129,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
       {menuOpen ? (
         <div id="mobile-menu" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/10 bg-ink-900/95 backdrop-blur-lg lg:hidden">
           <ul className="container-page flex flex-col gap-1 py-4 text-base" onClick={() => setMenuOpen(false)}>
-            <li className="px-3 pb-1 pt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">{t.nav.software}</li>
+            <li className="px-3 pb-1 pt-1 text-sm font-semibold text-slate-400">{t.nav.software}</li>
             {software.map(({ href, icon: Icon, name, pill, desc, current }) => {
               const inner = (
                 <>
@@ -151,6 +151,18 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
               );
             })}
             <li><a href={SITE_LINKS.saas} className="block rounded-lg px-3 py-2 text-sm font-semibold text-brand-300 hover:bg-white/5">{t.nav.allSoftware}</a></li>
+            <li className="px-3 pb-1 pt-3 text-sm font-semibold text-slate-400">{t.nav.games}</li>
+            <li>
+              <a href={SITE_LINKS.tongErAdda} className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-white/5">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static game icon from the main site */}
+                <img src={withBasePath("/brand/tong-er-adda-192.webp")} alt="" width={36} height={36} className="size-9 shrink-0 rounded-lg" />
+                <span>
+                  <span className="flex items-center gap-2 font-semibold text-white"><span lang="bn">টং-এর আড্ডা</span> <span className="pill-live">{t.nav.freeGame}</span></span>
+                  <span className="block text-sm text-slate-400">{t.nav.tongErAdda}</span>
+                </span>
+              </a>
+            </li>
+            <li><a href={SITE_LINKS.games} className="block rounded-lg px-3 py-2 text-sm font-semibold text-brand-300 hover:bg-white/5">{t.nav.allGames}</a></li>
             <li className="my-2 border-t border-white/10" />
             {anchors.map((a) => (
               <li key={a.href}><Link href={a.href} className="block rounded-lg px-3 py-2 hover:bg-white/5">{a.label}</Link></li>

@@ -43,6 +43,13 @@ const en = {
     backToBazaros: "Back to BazarOS",
   },
   footer: {
+    tagline: "We build apps, websites and software for businesses and startups in Bangladesh, and run our own software and games.",
+    software: "Software",
+    gamesAndServices: "Games & services",
+    tongErAdda: "Tong-er Adda",
+    services: "Services",
+    contact: "Contact",
+    legal: "Legal",
     social: "Social media",
     privacy: "Privacy policy",
     dataDeletion: "Data deletion",

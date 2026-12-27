@@ -46,7 +46,6 @@ export default async function LandingPage() {
 
             <div className="mx-auto max-w-4xl text-center">
               <p className="eyebrow-light mb-6">
-                <span aria-hidden>🇧🇩</span>
                 {t.landing.eyebrow}
               </p>
               <h1 className="text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl md:leading-[1.15]">
@@ -101,7 +100,7 @@ export default async function LandingPage() {
             <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-rose-400/15 bg-rose-400/[0.03] p-7">
                 <h3 className="mb-5 flex items-center gap-2 text-lg font-semibold text-rose-200">
-                  <span aria-hidden>😩</span> {t.landing.beforeLabel}
+                  {t.landing.beforeLabel}
                 </h3>
                 <ul className="space-y-3">
                   {t.landing.before.map((item) => (
@@ -114,7 +113,7 @@ export default async function LandingPage() {
               </div>
               <div className="rounded-2xl border border-brand-400/25 bg-brand-400/[0.04] p-7">
                 <h3 className="mb-5 flex items-center gap-2 text-lg font-semibold text-brand-200">
-                  <span aria-hidden>🚀</span> {t.landing.afterLabel}
+                  {t.landing.afterLabel}
                 </h3>
                 <ul className="space-y-3">
                   {t.landing.after.map((item) => (

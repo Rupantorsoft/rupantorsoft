@@ -1,6 +1,6 @@
 name: Check built CSS
 
-# Fails if assets/css/styles.css is out of date with index.html / src/styles.css.
+# Fails if assets/css/styles.css or the shared header and footer in the pages are out of date with src/.
 on:
   pull_request:
   push:
@@ -20,9 +20,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Verify assets/css/styles.css is committed and current
+      - name: Verify the CSS and the shared header and footer are committed and current
         run: |
-          if ! git diff --exit-code -- assets/css/styles.css; then
-            echo "::error::assets/css/styles.css is out of date. Run 'npm run build' and commit the result."
+          if ! git diff --exit-code; then
+            echo "::error::assets/css/styles.css or a page's shared header/footer is out of date. Run 'npm run build' and commit the result."
             exit 1
           fi
