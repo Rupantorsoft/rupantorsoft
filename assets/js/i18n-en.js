@@ -19,6 +19,7 @@
     // Shared footer, homepage and ReachFlow page (December 2026 redesign)
     'সব গেম দেখুন': 'See all games',
     'ফর্মটি পূরণ করুন। আমাদের টিম ২৪ ঘণ্টার মধ্যে যোগাযোগ করবে।': 'Fill in the form. Our team will get back to you within 24 hours.',
+    'আপনার তথ্য গোপন রাখা হয়': 'Your details stay private',
     'WhatsApp-এ লিখুন': 'Message us on WhatsApp',
     'Messenger-এ লিখুন': 'Message us on Messenger',
     'কোন সেবা দরকার?': 'Which service do you need?',

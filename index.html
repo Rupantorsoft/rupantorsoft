@@ -308,22 +308,33 @@
 
     <!-- ===== Contact ===== -->
     <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="container-page grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
         <div class="reveal">
           <h2 id="contact-title" class="section-title">আপনার ভাবনা নিয়ে আলোচনা শুরু হোক</h2>
           <p class="section-lead">ফর্মটি পূরণ করুন। আমাদের টিম ২৪ ঘণ্টার মধ্যে যোগাযোগ করবে।</p>
           <!-- Direct contact: only channels that really exist -->
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="https://wa.me/8801349070060" target="_blank" rel="noopener noreferrer" class="btn-ghost px-5 py-3"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-whatsapp"/></svg> WhatsApp-এ লিখুন</a>
-            <a href="https://m.me/RupantorSoft" target="_blank" rel="noopener noreferrer" class="btn-ghost px-5 py-3"><svg class="icon h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-message-circle"/></svg> Messenger-এ লিখুন</a>
-          </div>
-          <p class="mt-4 text-slate-400">WhatsApp: <span class="whitespace-nowrap text-slate-200">+880 1349-070060</span></p>
+          <ul class="mt-8 space-y-3">
+            <li>
+              <a href="https://wa.me/8801349070060" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <span class="icon-tile h-12 w-12"><svg class="icon h-6 w-6" aria-hidden="true"><use href="/assets/img/icons.svg#i-whatsapp"/></svg></span>
+                <span class="flex-1"><span class="block text-lg font-semibold text-white">WhatsApp-এ লিখুন</span><span class="block text-slate-400"><span class="whitespace-nowrap">+880 1349-070060</span></span></span>
+                <svg class="icon h-5 w-5 text-slate-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://m.me/RupantorSoft" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <span class="icon-tile h-12 w-12"><svg class="icon h-6 w-6" aria-hidden="true"><use href="/assets/img/icons.svg#i-message-circle"/></svg></span>
+                <span class="flex-1"><span class="block text-lg font-semibold text-white">Messenger-এ লিখুন</span><span class="block text-slate-400">m.me/RupantorSoft</span></span>
+                <svg class="icon h-5 w-5 text-slate-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <div class="reveal rounded-3xl border border-white/10 bg-ink-900 p-6 md:p-8">
+        <div class="contact-card reveal">
           <form action="https://formspree.io/f/xeopkvdp" method="POST" data-contact-form>
-            <fieldset class="mb-6">
-              <legend class="form-label">কোন সেবা দরকার? <span class="text-slate-400">(ঐচ্ছিক)</span></legend>
+            <fieldset>
+              <legend class="mb-3 font-title text-xl font-semibold text-white">কোন সেবা দরকার? <span class="font-sans text-base font-normal text-slate-400">(ঐচ্ছিক)</span></legend>
               <div class="flex flex-wrap gap-2">
                 <label class="chip-radio"><input type="radio" name="service" value="MVP" class="sr-only"><span>MVP</span></label>
                 <label class="chip-radio"><input type="radio" name="service" value="অ্যাপ ও ওয়েব" class="sr-only"><span>অ্যাপ ও ওয়েব</span></label>
@@ -332,37 +343,50 @@
                 <label class="chip-radio"><input type="radio" name="service" value="অন্যান্য" class="sr-only"><span>অন্যান্য</span></label>
               </div>
             </fieldset>
-            <div class="mb-5">
-              <label for="name" class="form-label">নাম</label>
-              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" class="form-field" placeholder="আপনার নাম">
-              <p id="name-error" class="field-error" hidden></p>
-            </div>
-            <div class="mb-5 grid gap-5 sm:grid-cols-2">
+            <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <div class="sm:col-span-2 lg:col-span-1 xl:col-span-2"><div>
+                <div class="float-field">
+                  <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" placeholder="আপনার নাম">
+                  <label for="name">নাম</label>
+                  <svg class="icon float-ok h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>
+                </div>
+                <p id="name-error" class="field-error" hidden></p>
+              </div></div>
               <div>
-                <label for="email" class="form-label">ইমেইল</label>
-                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" class="form-field" placeholder="your@email.com">
+                <div class="float-field">
+                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" placeholder="your@email.com">
+                  <label for="email">ইমেইল</label>
+                  <svg class="icon float-ok h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>
+                </div>
                 <p id="email-error" class="field-error" hidden></p>
               </div>
               <div>
-                <label for="phone" class="form-label">ফোন / WhatsApp <span class="text-slate-400">(ঐচ্ছিক)</span></label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" pattern="[+]?[0-9০-৯ \-]{7,20}" aria-describedby="phone-error" class="form-field" placeholder="01XXXXXXXXX">
+                <div class="float-field">
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" pattern="[+]?[0-9০-৯ \-]{7,20}" aria-describedby="phone-error" placeholder="01XXXXXXXXX">
+                  <label for="phone">ফোন / WhatsApp <span class="font-normal">(ঐচ্ছিক)</span></label>
+                  <svg class="icon float-ok h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>
+                </div>
                 <p id="phone-error" class="field-error" hidden></p>
               </div>
-            </div>
-            <div class="mb-6">
-              <label for="message" class="form-label">আপনার ভাবনা</label>
-              <textarea id="message" name="message" rows="5" required aria-describedby="message-error" class="form-field resize-y" placeholder="আপনার প্রজেক্ট বা ভাবনার সংক্ষিপ্ত বিবরণ দিন..."></textarea>
-              <p id="message-error" class="field-error" hidden></p>
+              <div class="sm:col-span-2 lg:col-span-1 xl:col-span-2"><div>
+                <div class="float-field">
+                  <textarea id="message" name="message" required aria-describedby="message-error" placeholder="আপনার প্রজেক্ট বা ভাবনার সংক্ষিপ্ত বিবরণ দিন..." rows="4"></textarea>
+                  <label for="message">আপনার ভাবনা</label>
+                  <svg class="icon float-ok h-5 w-5" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg>
+                </div>
+                <p id="message-error" class="field-error" hidden></p>
+              </div></div>
             </div>
             <!-- Formspree honeypot: bots fill this, people don't see it -->
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
-            <button type="submit" class="btn-primary w-full py-3.5 text-lg" data-submit>
+            <button type="submit" class="btn-primary mt-6 w-full py-4 text-lg" data-submit>
               <span data-submit-label>সাবমিট করুন</span>
               <svg class="icon h-5 w-5" aria-hidden="true" data-submit-idle><use href="/assets/img/icons.svg#i-send"/></svg>
               <svg class="icon hidden h-5 w-5 animate-spin" aria-hidden="true" data-submit-busy><use href="/assets/img/icons.svg#i-loader"/></svg>
             </button>
             <p class="mt-4 text-center text-sm text-rose-300" role="alert" data-form-status hidden></p>
+            <p class="mt-4 flex items-center justify-center gap-2 text-slate-400"><svg class="icon h-4 w-4" aria-hidden="true"><use href="/assets/img/icons.svg#i-lock"/></svg> আপনার তথ্য গোপন রাখা হয়</p>
           </form>
 
           <div class="flex min-h-80 flex-col items-center justify-center text-center outline-none" tabindex="-1" data-form-success hidden>
