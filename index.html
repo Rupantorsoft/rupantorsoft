@@ -146,9 +146,10 @@
   <!-- /shared:header -->
 
   <main id="main">
-    <!-- ===== Hero: one small, linked preview of each live product ===== -->
-    <section id="home" class="relative overflow-hidden pb-12 pt-28 md:pb-16 md:pt-32">
-      <div class="container-page grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
+    <!-- ===== Hero: logo, then one small linked preview of each live product ===== -->
+    <section id="home" class="relative overflow-hidden pb-12 pt-28 md:pb-16 md:pt-28">
+      <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="container-page relative grid items-center gap-10 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
         <div>
           <p class="mb-5 font-medium text-brand-300">কাস্টম MVP, অ্যাপ ও ওয়েব সেবা, সাথে আমাদের নিজেদের SaaS ও গেম</p>
           <h1 class="text-[2.75rem] font-bold leading-[1.2] sm:text-6xl sm:leading-[1.18] lg:text-[3.5rem] xl:text-[4rem]">
@@ -163,32 +164,17 @@
           </div>
         </div>
 
+        <!-- The brain and circuit logo stays the main picture here, at the owner's request. -->
+        <div class="relative mx-auto w-full max-w-sm lg:max-w-md">
+          <div class="bg-glow absolute inset-8" aria-hidden="true"></div>
+          <img src="/assets/img/logo-720.webp" alt="Rupantorsoft লোগো" width="720" height="720" fetchpriority="high"
+               class="relative w-full drop-shadow-[0_0_40px_rgba(34,205,240,0.25)]">
+        </div>
+      </div>
+
+      <div class="container-page relative mt-10 md:mt-12">
         <ul class="eco" aria-label="আমাদের নিজেদের প্রোডাক্ট">
-          <li class="eco-item eco-bazaros">
-            <a href="/saas/bazaros" class="eco-card" aria-label="BazarOS">
-              <span class="eco-name"><svg class="icon h-5 w-5 text-brand-300" aria-hidden="true"><use href="/assets/img/icons.svg#i-shopping-bag"/></svg> BazarOS</span>
-              <span class="mt-4 block text-sm" aria-hidden="true">
-                <span class="flex justify-between gap-3 border-b border-white/[0.07] py-2"><span class="text-slate-300">সয়াবিন তেল ১ লিটার <span class="text-slate-400">× ২</span></span><span class="font-semibold text-white">৳৩৫০</span></span>
-                <span class="flex justify-between gap-3 border-b border-white/[0.07] py-2"><span class="text-slate-300">মিনিকেট চাল ৫ কেজি <span class="text-slate-400">× ১</span></span><span class="font-semibold text-white">৳৩৮০</span></span>
-                <span class="flex items-center justify-between pt-3"><span class="text-slate-300">মোট</span><span class="font-title text-2xl font-bold text-white">৳৭৩০</span></span>
-                <span class="mt-3 flex h-10 items-center justify-center rounded-lg bg-brand-400 font-semibold text-ink-950">বিল সম্পন্ন করুন</span>
-              </span>
-            </a>
-          </li>
-          <li class="eco-item eco-game">
-            <a href="/games/tong-er-adda" class="eco-card eco-card-game" aria-label="টং-এর আড্ডা">
-              <span class="eco-name">টং-এর আড্ডা</span>
-              <img src="/assets/img/games/tong-er-adda/phone.webp" alt="" width="420" height="730" class="mx-auto mt-4 w-[78%] max-w-[11rem]">
-            </a>
-          </li>
-          <li class="eco-item eco-reachflow">
-            <a href="/saas/reachflow" class="eco-card" aria-label="ReachFlow">
-              <span class="eco-name"><svg class="icon h-5 w-5 text-brand-300" aria-hidden="true"><use href="/assets/img/icons.svg#i-trending-up"/></svg> ReachFlow</span>
-              <span class="mt-3 flex items-center gap-2 text-sm text-slate-300" aria-hidden="true"><svg class="brand-icon h-4 w-4 text-white" aria-hidden="true"><use href="/assets/img/reachflow-icons.svg#b-instagram"/></svg> Instagram লাইক</span>
-              <span class="mt-auto flex h-20 items-end gap-1.5 pt-3" aria-hidden="true"><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:22%;animation-delay:0ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:34%;animation-delay:70ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:45%;animation-delay:140ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:58%;animation-delay:210ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:70%;animation-delay:280ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:84%;animation-delay:350ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400" style="height:100%;animation-delay:420ms"></span></span>
-            </a>
-          </li>
-          <li class="eco-item eco-postpilot">
+          <li class="eco-item">
             <a href="/saas/postpilot" class="eco-card" aria-label="Post Pilot">
               <span class="eco-name"><svg class="icon h-5 w-5 text-brand-300" aria-hidden="true"><use href="/assets/img/icons.svg#i-bot"/></svg> Post Pilot</span>
               <span class="mt-3 block rounded-xl bg-white/[0.06] p-3 text-sm" aria-hidden="true">
@@ -199,11 +185,33 @@
               </span>
             </a>
           </li>
+          <li class="eco-item">
+            <a href="/saas/reachflow" class="eco-card" aria-label="ReachFlow">
+              <span class="eco-name"><svg class="icon h-5 w-5 text-brand-300" aria-hidden="true"><use href="/assets/img/icons.svg#i-trending-up"/></svg> ReachFlow</span>
+              <span class="mt-3 flex items-center gap-2 text-sm text-slate-300" aria-hidden="true"><svg class="brand-icon h-4 w-4 text-white" aria-hidden="true"><use href="/assets/img/reachflow-icons.svg#b-instagram"/></svg> Instagram লাইক</span>
+              <span class="mt-auto flex h-20 items-end gap-1.5 pt-3" aria-hidden="true"><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:22%;animation-delay:0ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:34%;animation-delay:70ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:45%;animation-delay:140ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:58%;animation-delay:210ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:70%;animation-delay:280ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400/40" style="height:84%;animation-delay:350ms"></span><span class="grow-bar flex-1 rounded-t bg-brand-400" style="height:100%;animation-delay:420ms"></span></span>
+            </a>
+          </li>
+          <li class="eco-item">
+            <a href="/saas/bazaros" class="eco-card" aria-label="BazarOS">
+              <span class="eco-name"><svg class="icon h-5 w-5 text-brand-300" aria-hidden="true"><use href="/assets/img/icons.svg#i-shopping-bag"/></svg> BazarOS</span>
+              <span class="mt-auto block pt-3 text-sm" aria-hidden="true">
+                <span class="flex items-center justify-between"><span class="text-slate-300">মোট</span><span class="font-title text-2xl font-bold text-white">৳৭৩০</span></span>
+                <span class="mt-3 flex h-10 items-center justify-center rounded-lg bg-brand-400 font-semibold text-ink-950">বিল সম্পন্ন করুন</span>
+              </span>
+            </a>
+          </li>
+          <li class="eco-item">
+            <a href="/games/tong-er-adda" class="eco-card eco-card-game" aria-label="টং-এর আড্ডা">
+              <span class="eco-name">টং-এর আড্ডা</span>
+              <img src="/assets/img/games/tong-er-adda/phone.webp" alt="" width="420" height="730" class="mx-auto mt-3 w-[78%] max-w-[9.5rem]">
+            </a>
+          </li>
         </ul>
       </div>
 
-      <div class="container-page mt-12 md:mt-16">
-        <ul class="flex flex-col gap-3 border-t border-white/10 pt-6 text-slate-300 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-8">
+      <div class="container-page relative mt-8">
+        <ul class="flex flex-col gap-3 text-slate-300 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-8">
           <li class="flex items-center gap-2.5"><svg class="icon h-5 w-5 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-messages-square"/></svg> ফ্রি প্রথম পরামর্শ</li>
           <li class="flex items-center gap-2.5"><svg class="icon h-5 w-5 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-clock"/></svg> ২৪ ঘণ্টার মধ্যে উত্তর</li>
           <li class="flex items-center gap-2.5"><svg class="icon h-5 w-5 text-brand-400" aria-hidden="true"><use href="/assets/img/icons.svg#i-code-xml"/></svg> সম্পূর্ণ সোর্স কোড আপনার</li>

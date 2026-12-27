@@ -237,7 +237,7 @@
 
   /* Homepage hero: a small linked preview of each product */
   .eco {
-    @apply grid grid-cols-2 gap-3 sm:gap-4;
+    @apply grid auto-rows-[12.5rem] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4;
   }
 
   .eco-item {
@@ -271,34 +271,6 @@
 
   .eco-card-game .eco-name {
     @apply justify-center text-xl text-amber-300;
-  }
-
-  @media (max-width: 639.98px) {
-    .eco-bazaros {
-      @apply col-span-2;
-    }
-
-    .eco-game {
-      @apply order-last col-span-2;
-    }
-
-    .eco-game .eco-card {
-      @apply h-40 flex-row items-start justify-between gap-4 px-5;
-    }
-
-    .eco-game img {
-      @apply mx-0 mt-0 w-36;
-    }
-  }
-
-  @media (min-width: 640px) {
-    .eco {
-      @apply grid-cols-[1.25fr_1fr];
-    }
-
-    .eco-game {
-      @apply max-h-[17.5rem];
-    }
   }
 
   /* Game banner: sunburst, striped tea-stall awning and gold trim, as in the game's own art */
