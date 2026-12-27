@@ -127,7 +127,7 @@
   }
 
   function initReveal() {
-    const items = document.querySelectorAll('.reveal');
+    const items = document.querySelectorAll('.reveal, [data-draw]');
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'));
       return;
@@ -141,11 +141,11 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
 
     items.forEach((el, i) => {
-      el.style.transitionDelay = `${(i % 4) * 80}ms`;
+      if (el.matches('.reveal')) el.style.transitionDelay = `${(i % 4) * 80}ms`;
       observer.observe(el);
     });
   }
@@ -156,7 +156,7 @@
     const success = document.querySelector('[data-form-success]');
     if (!form || !status || !success || !window.fetch) return;
 
-    // A service card's link picks that service here; the link itself scrolls to the form.
+    // A service link picks that service here; the link itself scrolls to the form.
     document.querySelectorAll('[data-service]').forEach((link) =>
       link.addEventListener('click', () => {
         showSuccess(false);

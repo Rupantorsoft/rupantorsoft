@@ -49,10 +49,6 @@
     @apply mt-3 max-w-xl text-lg text-slate-400;
   }
 
-  .section-eyebrow {
-    @apply mb-2 font-semibold text-brand-300;
-  }
-
   /* Icons (inline SVG sprite) */
   .icon {
     @apply inline-block shrink-0;
@@ -210,67 +206,43 @@
   }
 
   /* Homepage product cards: the whole card is the link (the title's ::after covers it) */
-  .product-card {
-    @apply relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-colors duration-200 focus-within:border-brand-400/60 hover:border-brand-400/60;
+  /* Homepage: one row per product */
+  .product-row {
+    @apply grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 border-t border-white/10 py-6 transition-colors duration-200 hover:border-brand-400 md:grid-cols-[auto_13rem_1fr_auto] md:gap-x-6 md:py-8;
   }
 
-  .product-card h3 a::after {
+  .product-row-text {
+    @apply col-start-2 row-start-2 text-lg text-slate-300 md:col-start-3 md:row-start-1;
+  }
+
+  .product-row-arrow {
+    @apply col-start-3 row-start-1 text-slate-400 transition duration-200 md:col-start-4;
+  }
+
+  .product-row:hover .product-row-arrow {
+    @apply translate-x-1.5 text-brand-300;
+  }
+
+  .service-link {
+    @apply -mx-4 flex gap-4 rounded-2xl p-4 transition-colors duration-200 hover:bg-white/5;
+  }
+
+  /* Homepage process: numbered points on one line, down on phones and across on wide screens */
+  .steps {
+    @apply ml-5 grid md:ml-0 md:grid-cols-3;
+  }
+
+  .steps > li {
+    @apply relative pb-10 pl-9 last:pb-0 md:pb-0 md:pl-0 md:pr-10 md:pt-10;
+  }
+
+  .steps > li:not(:last-child)::before {
     content: '';
-    @apply absolute inset-0 z-10 rounded-3xl;
+    @apply absolute left-0 top-0 h-full w-0.5 origin-top bg-brand-400 md:h-0.5 md:w-full md:origin-left;
   }
 
-  .product-card .go {
-    @apply inline-flex items-center gap-1.5 font-semibold text-brand-300;
-  }
-
-  .product-card .go .icon {
-    @apply transition-transform duration-200;
-  }
-
-  .product-card:hover .go .icon {
-    @apply translate-x-1;
-  }
-
-  .product-preview {
-    @apply mt-auto min-h-[15.75rem] border-t border-white/10 bg-ink-950/60 px-6 py-5;
-  }
-
-  /* Homepage hero: a small linked preview of each product */
-  .eco {
-    @apply grid auto-rows-[12.5rem] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4;
-  }
-
-  .eco-item {
-    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  .eco-item:nth-child(2) {
-    animation-delay: 80ms;
-  }
-
-  .eco-item:nth-child(3) {
-    animation-delay: 160ms;
-  }
-
-  .eco-item:nth-child(4) {
-    animation-delay: 240ms;
-  }
-
-  .eco-card {
-    @apply flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-900 p-4 transition duration-200 hover:-translate-y-1 hover:border-brand-400/60 sm:p-5;
-  }
-
-  .eco-name {
-    @apply flex items-center gap-2 font-display text-lg font-bold text-white;
-  }
-
-  .eco-card-game {
-    @apply border-amber-400/40 pb-0 hover:border-amber-400 sm:pb-0;
-    background: repeating-conic-gradient(from 0deg at 50% 60%, #0f6b61 0deg 10deg, #0c5a52 10deg 20deg);
-  }
-
-  .eco-card-game .eco-name {
-    @apply justify-center text-xl text-amber-300;
+  .step-dot {
+    @apply absolute -left-[19px] top-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-400 font-title text-lg font-bold text-ink-950 md:-top-[19px] md:left-0;
   }
 
   /* Game banner: sunburst, striped tea-stall awning and gold trim, as in the game's own art */
@@ -283,19 +255,6 @@
     height: 2.25rem;
     background: repeating-linear-gradient(90deg, #b91c1c 0 2rem, #fde68a 2rem 4rem);
     mask: linear-gradient(#000 0 0) top / 100% 1.25rem no-repeat, radial-gradient(circle at 50% 0, #000 0.98rem, transparent 1rem) 0 1.2rem / 2rem 1rem repeat-x;
-  }
-
-  .service-card {
-    @apply flex flex-col rounded-2xl border border-white/10 bg-ink-950/50 p-6 hover:border-brand-400/50 md:p-7;
-  }
-
-  /* .reveal sets its own transition, so the lift is on the border and shadow only */
-  .service-card:hover {
-    box-shadow: 0 18px 40px -24px rgba(34, 205, 240, 0.45);
-  }
-
-  .service-cta {
-    @apply mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-4 font-semibold text-brand-300 transition-colors hover:text-brand-200;
   }
 
   .card-title {
@@ -792,9 +751,49 @@ details[data-faq][open] .faq-icon {
   }
 }
 
-.grow-bar {
-  transform-origin: bottom;
-  animation: rf-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Homepage entrance, and the light that runs along the logo's circuit lines into its chip and out again */
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.signals path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 200;
+  stroke-dashoffset: 10;
+  animation: signal 6s linear infinite;
+}
+
+.signals rect {
+  fill: #fff;
+  opacity: 0;
+  animation: signal-core 6s ease-out infinite;
+}
+
+@keyframes signal {
+  from {
+    stroke-dashoffset: 10;
+  }
+  30%,
+  to {
+    stroke-dashoffset: -101;
+  }
+}
+
+@keyframes signal-core {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.75;
+  }
+  70%,
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes rise {
@@ -818,6 +817,39 @@ details[data-faq][open] .faq-icon {
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* The process line waits for its section, then draws step by step. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .steps > li::before {
+    transition: transform 0.6s ease-in-out;
+  }
+
+  .js .step-dot {
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+
+  .js .steps:not(.is-visible) > li::before {
+    transform: scale(0);
+  }
+
+  .js .steps:not(.is-visible) .step-dot {
+    background-color: #0a1224;
+    color: #94a3b8;
+    box-shadow: inset 0 0 0 2px #334155;
+  }
+
+  .steps > li:nth-child(2) .step-dot {
+    transition-delay: 0.6s;
+  }
+
+  .steps > li:nth-child(2)::before {
+    transition-delay: 0.7s;
+  }
+
+  .steps > li:nth-child(3) .step-dot {
+    transition-delay: 1.3s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
