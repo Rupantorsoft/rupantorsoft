@@ -49,7 +49,7 @@ export const TRANSACTION_COLUMNS = 'id,type,amount_bdt,balance_after,reference_i
 export const PLATFORM_META = {
   facebook: { label: 'Facebook', color: 'bg-[#1877F2]', unit: 'লাইক' },
   instagram: { label: 'Instagram', color: 'bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af]', unit: 'লাইক' },
-  tiktok: { label: 'TikTok', color: 'bg-gradient-to-br from-[#25F4EE] to-[#FE2C55]', unit: 'ভিউ' },
+  tiktok: { label: 'TikTok', color: 'bg-black ring-1 ring-inset ring-white/20', unit: 'ভিউ' },
   youtube: { label: 'YouTube', color: 'bg-[#FF0000]', unit: 'ভিউ' },
   x: { label: 'X', color: 'bg-slate-700', unit: 'লাইক' },
   telegram: { label: 'Telegram', color: 'bg-[#229ED9]', unit: 'মেম্বার' },
@@ -427,7 +427,7 @@ export function icon(id, cls = 'h-5 w-5') {
 /** @param {Platform} platform */
 export function platformDot(platform, size = 'h-6 w-6 text-[11px]') {
   const meta = PLATFORM_META[platform];
-  return `<span class="inline-flex ${size} shrink-0 items-center justify-center rounded-md font-bold text-white ${meta.color}" aria-hidden="true">${esc(meta.label[0])}</span>`;
+  return `<span class="inline-flex ${size} shrink-0 items-center justify-center rounded-md text-white ${meta.color}" aria-hidden="true"><svg class="brand-icon h-[58%] w-[58%]"><use href="/assets/img/reachflow-icons.svg#b-${platform}"/></svg></span>`;
 }
 
 /** @type {Record<OrderStatus, string>} */

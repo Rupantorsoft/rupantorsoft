@@ -12,7 +12,12 @@
   }
 
   body {
-    @apply bg-ink-950 font-sans text-slate-300 antialiased selection:bg-brand-400 selection:text-ink-950;
+    @apply bg-ink-950 font-sans leading-[1.7] text-slate-300 antialiased selection:bg-brand-400 selection:text-ink-950;
+  }
+
+  /* Wins over display utilities such as flex */
+  [hidden] {
+    display: none !important;
   }
 
   :focus-visible {
@@ -41,7 +46,11 @@
   }
 
   .section-lead {
-    @apply mt-3 max-w-xl text-lg leading-relaxed text-slate-400;
+    @apply mt-3 max-w-xl text-lg text-slate-400;
+  }
+
+  .section-eyebrow {
+    @apply mb-2 font-semibold text-brand-300;
   }
 
   /* Icons (inline SVG sprite) */
@@ -52,6 +61,11 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  /* Platform logos (reachflow-icons.svg, b-*) are filled shapes */
+  .brand-icon {
+    @apply inline-block shrink-0 fill-current;
   }
 
   .icon-badge {
@@ -75,9 +89,16 @@
     @apply transition-colors hover:text-brand-300;
   }
 
-  /* Header, mobile menu and footer links (the same markup on every public page) */
+  /*
+   * Header (src/partials/header.html). One list of links for every screen:
+   * a bar from xl up, a full-screen drawer with accordions below it.
+   */
+  .site-header {
+    @apply fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300;
+  }
+
   .nav-item {
-    @apply inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-slate-300 transition-colors hover:bg-white/5 hover:text-white;
+    @apply flex min-h-12 w-full items-center justify-between gap-1.5 rounded-lg px-3 text-left text-lg font-medium text-slate-100 transition-colors hover:bg-white/5 hover:text-white xl:min-h-11 xl:w-auto xl:px-2.5 xl:text-[15px] xl:text-slate-300;
   }
 
   .nav-item.is-current {
@@ -92,12 +113,92 @@
     @apply block rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-300 transition-colors hover:bg-white/5;
   }
 
-  .menu-heading {
-    @apply px-3 pb-1 text-sm font-semibold text-slate-400;
+  .site-nav-actions > a {
+    @apply whitespace-nowrap;
   }
 
-  .mobile-menu:not([hidden]) {
-    @apply flex h-[calc(100dvh-72px)] flex-col border-t border-white/10 bg-ink-950;
+  @media (min-width: 1280px) {
+    .site-nav {
+      @apply flex flex-1 items-center justify-between gap-2 whitespace-nowrap;
+    }
+
+    .site-nav-links,
+    .site-nav-actions {
+      @apply flex items-center gap-1;
+    }
+
+    .site-nav-actions {
+      @apply gap-2 text-[15px];
+    }
+
+    .dropdown-panel {
+      @apply invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition duration-150;
+    }
+
+    .dropdown-panel.is-wide {
+      @apply -left-24 w-[54rem] translate-x-0;
+    }
+
+    .is-wide .menu-list {
+      @apply grid grid-cols-3;
+    }
+
+    [data-dropdown].is-open .dropdown-panel {
+      @apply visible translate-y-0 opacity-100;
+    }
+
+    .dropdown-card {
+      @apply whitespace-normal rounded-2xl border border-white/10 bg-ink-900 p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)];
+    }
+
+    .menu-all {
+      @apply mt-1;
+    }
+  }
+
+  @media (max-width: 1279.98px) {
+    .site-nav {
+      @apply invisible absolute inset-x-0 top-full flex h-[calc(100dvh-72px)] -translate-y-2 flex-col bg-ink-950 opacity-0;
+      transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0s 0.2s;
+    }
+
+    .menu-open .site-nav {
+      @apply visible translate-y-0 opacity-100;
+      transition-delay: 0s;
+    }
+
+    .site-nav-links {
+      @apply mx-auto w-full max-w-2xl flex-1 overflow-y-auto overscroll-contain px-5 py-4;
+    }
+
+    .site-nav-links > li {
+      @apply border-b border-white/10 py-1 last:border-0;
+    }
+
+    .site-nav-actions {
+      @apply mx-auto grid w-full max-w-2xl shrink-0 grid-cols-2 gap-2 border-t border-white/10 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3;
+    }
+
+    .site-nav-actions > a {
+      @apply min-h-12 px-2;
+    }
+
+    /* Accordion: the row height animates from nothing to the size of the list */
+    .dropdown-panel {
+      @apply invisible grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out, visibility 0s 0.25s;
+    }
+
+    [data-dropdown].is-open .dropdown-panel {
+      @apply visible;
+      grid-template-rows: 1fr;
+      transition-delay: 0s;
+    }
+
+    .dropdown-card {
+      @apply min-h-0 overflow-hidden;
+    }
   }
 
   .footer-heading {
@@ -130,15 +231,122 @@
     @apply translate-x-1;
   }
 
+  .product-preview {
+    @apply mt-auto min-h-[15.25rem] border-t border-white/10 bg-ink-950/60 px-6 py-5;
+  }
+
+  /* Homepage hero: a small linked preview of each product */
+  .eco {
+    @apply grid grid-cols-2 gap-3 sm:gap-4;
+  }
+
+  .eco-item {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .eco-item:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .eco-item:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .eco-item:nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  .eco-card {
+    @apply flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-900 p-4 transition duration-200 hover:-translate-y-1 hover:border-brand-400/60 sm:p-5;
+  }
+
+  .eco-name {
+    @apply flex items-center gap-2 font-display text-lg font-bold text-white;
+  }
+
+  .eco-card-game {
+    @apply border-amber-400/40 pb-0 hover:border-amber-400 sm:pb-0;
+    background: repeating-conic-gradient(from 0deg at 50% 60%, #0f6b61 0deg 10deg, #0c5a52 10deg 20deg);
+  }
+
+  .eco-card-game .eco-name {
+    @apply justify-center text-xl text-amber-300;
+  }
+
+  @media (max-width: 639.98px) {
+    .eco-bazaros {
+      @apply col-span-2;
+    }
+
+    .eco-game {
+      @apply order-last col-span-2;
+    }
+
+    .eco-game .eco-card {
+      @apply h-40 flex-row items-start justify-between gap-4 px-5;
+    }
+
+    .eco-game img {
+      @apply mx-0 mt-0 w-36;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .eco {
+      @apply grid-cols-[1.25fr_1fr];
+    }
+
+    .eco-game {
+      @apply max-h-[17.5rem];
+    }
+  }
+
+  /* Game banner: sunburst, striped tea-stall awning and gold trim, as in the game's own art */
+  .game-banner {
+    @apply relative overflow-hidden rounded-3xl border-2 border-amber-400;
+    background: repeating-conic-gradient(from 0deg at 72% 55%, #0f6b61 0deg 7deg, #0c5a52 7deg 14deg);
+  }
+
+  .game-awning {
+    height: 2.25rem;
+    background: repeating-linear-gradient(90deg, #b91c1c 0 2rem, #fde68a 2rem 4rem);
+    mask: linear-gradient(#000 0 0) top / 100% 1.25rem no-repeat, radial-gradient(circle at 50% 0, #000 0.98rem, transparent 1rem) 0 1.2rem / 2rem 1rem repeat-x;
+  }
+
+  .service-card {
+    @apply flex flex-col rounded-2xl border border-white/10 bg-ink-950/50 p-6 hover:border-brand-400/50 md:p-7;
+  }
+
+  /* .reveal sets its own transition, so the lift is on the border and shadow only */
+  .service-card:hover {
+    box-shadow: 0 18px 40px -24px rgba(34, 205, 240, 0.45);
+  }
+
+  .service-cta {
+    @apply mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-4 font-semibold text-brand-300 transition-colors hover:text-brand-200;
+  }
+
   .card-title {
     @apply mb-1.5 font-title text-xl font-semibold text-white;
   }
 
   .card-text {
-    @apply leading-relaxed text-slate-400;
+    @apply text-slate-400;
   }
 
   /* Forms */
+  .chip-radio span {
+    @apply inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/15 px-4 text-slate-200 transition-colors hover:border-brand-400/60;
+  }
+
+  .chip-radio input:checked + span {
+    @apply border-brand-400 bg-brand-400/15 text-white;
+  }
+
+  .chip-radio input:focus-visible + span {
+    @apply outline outline-2 outline-offset-2 outline-brand-400;
+  }
+
   .form-label {
     @apply mb-2 block text-sm font-medium text-slate-300;
   }
@@ -159,21 +367,8 @@
     @apply inline-flex rounded-full border border-white/10 p-2.5 text-slate-400 transition hover:border-brand-400/60 hover:text-brand-300;
   }
 
-  /* ===== Shared navbar: "আমাদের সফটওয়্যার" dropdown ===== */
-  .dropdown-panel {
-    @apply invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition duration-150;
-  }
-
-  [data-dropdown].is-open .dropdown-panel {
-    @apply visible translate-y-0 opacity-100;
-  }
-
   [data-dropdown].is-open [data-dropdown-toggle] .icon {
     @apply rotate-180;
-  }
-
-  .dropdown-card {
-    @apply whitespace-normal w-80 rounded-2xl border border-white/10 bg-ink-900/95 p-2 text-left shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-lg;
   }
 
   .pill-live {
@@ -273,6 +468,15 @@
 
   .rf-tab {
     @apply inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:border-brand-400/50 hover:text-white aria-[current=page]:border-brand-400 aria-[current=page]:bg-brand-400/15 aria-[current=page]:text-white;
+  }
+
+  /* Loading placeholder with the shape of a price row */
+  .rf-skeleton {
+    @apply flex animate-pulse items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4;
+  }
+
+  .rf-skeleton span {
+    @apply rounded bg-white/10;
   }
 
   .rf-step {
@@ -527,11 +731,11 @@ input[type='range'].rf-range {
 }
 
 /* Open the software dropdown on hover only where hover exists (not on touch). */
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 1280px) {
   [data-dropdown]:hover .dropdown-panel {
     visibility: visible;
     opacity: 1;
-    transform: translate(-50%, 0);
+    --tw-translate-y: 0px;
   }
 }
 
@@ -616,54 +820,20 @@ details[data-faq][open] .faq-icon {
   }
 }
 
-/*
- * Homepage hero: the same shop counter twice, as a pencil sketch and as the finished BazarOS screen.
- * --split (0-100%) is where one turns into the other; main.js moves it from the range input on top.
- */
-.morph {
-  --split: 42%;
-  position: relative;
+.grow-bar {
+  transform-origin: bottom;
+  animation: rf-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.morph-real {
-  clip-path: inset(0 0 0 var(--split));
-}
-
-.morph-sketch {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
-  filter: url(#pencil);
-}
-
-.morph-sketch * {
-  border-color: rgba(226, 232, 240, 0.65);
-}
-
-.morph-line {
-  position: absolute;
-  inset: -0.75rem auto -0.75rem var(--split);
-  width: 2px;
-  margin-left: -1px;
-  background: theme('colors.brand.400');
-  pointer-events: none;
-}
-
-.morph-range {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-
-.morph-range:focus-visible ~ .morph-line .morph-knob {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Scroll reveal: only hide content when JS is running, so the page works without it. */
@@ -692,6 +862,9 @@ details[data-faq][open] .faq-icon {
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

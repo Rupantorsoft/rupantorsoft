@@ -24,7 +24,8 @@ games/tong-er-adda/privacy/index.html /games/tong-er-adda/privacy — the game's
 privacy/index.html                  /privacy — bilingual privacy policy (Meta App Review)
 data-deletion/index.html            /data-deletion — bilingual data deletion instructions
 assets/css/styles.css   Built stylesheet — generated, do not edit by hand
-assets/js/main.js       Header, navbar dropdown, mobile menu, scroll reveal, homepage sketch-to-product slider, contact form
+src/partials/           The shared header and footer (see below)
+assets/js/main.js       Header, navbar dropdown, phone menu, scroll reveal, contact form
 assets/js/postpilot-demo.js   Interactive Studio demo on /saas/postpilot
 assets/js/signup.js     Supabase signup (ES module, loads supabase-js from esm.sh)
 assets/js/login.js      Post Pilot's own login, used only when its shared login is switched off (postpilot-login.js)
@@ -48,8 +49,17 @@ console/                Rupantorsoft console: separate Next.js app for the share
 
 Pages use GitHub Pages clean URLs (`saas/postpilot/index.html` is served at
 `/saas/postpilot`) and root-relative paths (`/assets/...`) so nested routes
-load every asset. The navbar markup is repeated in each page; keep the copies
-in sync when you change it.
+load every asset.
+
+The header and footer have one source: `src/partials/header.html` and
+`src/partials/footer.html`. Edit those, then run `npm run build`, which copies
+them into every page between the `<!-- shared:header -->` and
+`<!-- shared:footer -->` markers and marks the current page. New public pages
+go in the list in `scripts/build-layout.mjs`. BazarOS is a separate app with its
+own copy in `bazaros/src/components/site-header.tsx` and `site-footer.tsx`.
+
+The contact form sends `name`, `email`, `message`, and, when filled in, `phone`
+and `service`.
 
 Fonts come from Google Fonts; the contact form posts to Formspree. The only
 runtime dependency is `@supabase/supabase-js`, loaded from esm.sh by the
@@ -79,7 +89,7 @@ npm run build
 ```
 
 A GitHub Actions check fails any pull request whose `assets/css/styles.css`
-is out of date.
+or shared header and footer are out of date.
 
 ## Language toggle (Bangla / English)
 

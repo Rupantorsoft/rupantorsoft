@@ -4,7 +4,9 @@
   "private": true,
   "description": "Rupantorsoft website (rupantorsoft.com, deployed by Vercel) and the ReachFlow Supabase backend",
   "scripts": {
-    "build": "tailwindcss -i ./src/styles.css -o ./assets/css/styles.css --minify",
+    "build": "npm run build:layout && npm run build:css",
+    "build:layout": "node scripts/build-layout.mjs",
+    "build:css": "tailwindcss -i ./src/styles.css -o ./assets/css/styles.css --minify",
     "dev": "tailwindcss -i ./src/styles.css -o ./assets/css/styles.css --watch",
     "cms:dev": "node scripts/cms-dev/server.mjs",
     "typecheck": "tsc -p tsconfig.json && cd supabase/functions && deno check **/*.ts",

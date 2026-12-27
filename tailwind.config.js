@@ -17,6 +17,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Bangla letters stack above and below the line, so running text gets taller lines (about 1.65-1.7).
+      fontSize: {
+        sm: ['0.875rem', '1.45rem'],
+        base: ['1rem', '1.7rem'],
+        lg: ['1.125rem', '1.875rem'],
+      },
       fontFamily: {
         // Agency homepage (dark theme)
         sans: ['"Hind Siliguri"', 'system-ui', 'sans-serif'],
